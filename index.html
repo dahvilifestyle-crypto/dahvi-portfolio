@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dahvi Portfolio</title>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#020617;
+color:white;
+}
+
+#particles-js{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+nav{
+position:fixed;
+width:100%;
+top:0;
+display:flex;
+justify-content:space-between;
+padding:20px 8%;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(10px);
+}
+
+nav a{
+color:white;
+margin-left:25px;
+text-decoration:none;
+font-weight:600;
+}
+
+section{
+padding:120px 10%;
+min-height:100vh;
+}
+
+.hero{
+display:flex;
+align-items:center;
+gap:50px;
+}
+
+.hero img{
+width:180px;
+height:180px;
+border-radius:50%;
+border:4px solid #38bdf8;
+}
+
+.highlight{
+color:#38bdf8;
+}
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:12px 28px;
+background:#38bdf8;
+color:black;
+font-weight:bold;
+border-radius:8px;
+text-decoration:none;
+}
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.project{
+cursor:pointer;
+background:#111827;
+border-radius:12px;
+overflow:hidden;
+transition:.3s;
+}
+
+.project:hover{
+transform:translateY(-8px);
+}
+
+.project img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.project h3{
+padding:15px;
+}
+
+.skills{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:25px;
+}
+
+.skill{
+background:#38bdf8;
+color:black;
+padding:8px 16px;
+border-radius:20px;
+font-weight:600;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.8);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#111827;
+padding:40px;
+border-radius:10px;
+max-width:500px;
+text-align:center;
+}
+
+.close{
+margin-top:20px;
+padding:10px 20px;
+background:#38bdf8;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:black;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<nav>
+<h2>Dahvi</h2>
+
+<div>
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<section class="hero">
+
+<img src="https://i.imgur.com/6VBx3io.png">
+
+<div>
+
+<h1>Hi I'm <span class="highlight">Dahvi</span></h1>
+
+<p>
+Student interested in business, marketing, and entrepreneurship.
+Currently preparing for CSEC exams and building skills for the future.
+</p>
+
+<a href="#projects" class="btn">View Projects</a>
+
+</div>
+
+</section>
+
+
+<section id="about">
+
+<h2>About Me</h2>
+
+<p style="margin-top:20px;max-width:600px">
+
+I'm Dahvi, a student passionate about business, economics, and creative
+projects. I enjoy studying how companies grow, how marketing influences
+people, and how ideas become real businesses.
+
+</p>
+
+</section>
+
+
+<section id="projects">
+
+<h2>Projects</h2>
+
+<div class="projects">
+
+<div class="project" onclick="openModal('poster')">
+<img src="https://images.unsplash.com/photo-1503342452485-86ff0a87b0d2">
+<h3>Hooked on Fashion Poster</h3>
+</div>
+
+<div class="project" onclick="openModal('marketing')">
+<img src="https://images.unsplash.com/photo-1557804506-669a67965ba0">
+<h3>Marketing Studies</h3>
+</div>
+
+<div class="project" onclick="openModal('business')">
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+<h3>Business Analysis</h3>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="skills">
+
+<h2>Skills</h2>
+
+<div class="skills">
+
+<div class="skill">Marketing</div>
+<div class="skill">Business</div>
+<div class="skill">Research</div>
+<div class="skill">Creative Design</div>
+<div class="skill">Critical Thinking</div>
+
+</div>
+
+</section>
+
+
+<section id="contact">
+
+<h2>Contact</h2>
+
+<p style="margin-top:20px">Email: your@email.com</p>
+<p>Instagram: @yourusername</p>
+
+</section>
+
+
+<footer>
+<p>© 2026 Dahvi Portfolio</p>
+</footer>
+
+
+<div id="modal" class="modal">
+
+<div class="modal-content">
+
+<p id="modal-text"></p>
+
+<button class="close" onclick="closeModal()">Close</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+function openModal(project){
+
+let text=""
+
+if(project=="poster"){
+text="Poster created for the Hooked on Fashion competition exploring crochet themed design."
+}
+
+if(project=="marketing"){
+text="Academic research on marketing concepts like branding, consumer behaviour, and segmentation."
+}
+
+if(project=="business"){
+text="Studies analyzing markets, supply and demand, and real world business strategies."
+}
+
+document.getElementById("modal-text").innerText=text
+document.getElementById("modal").style.display="flex"
+
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none"
+}
+
+particlesJS("particles-js",{
+particles:{
+number:{value:80},
+size:{value:3},
+color:{value:"#38bdf8"},
+line_linked:{enable:true,color:"#38bdf8"},
+move:{speed:2}
+}
+})
+
+</script>
+
+</body>
+</html>
